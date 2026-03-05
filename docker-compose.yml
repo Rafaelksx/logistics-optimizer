@@ -1,0 +1,16 @@
+version: '3.8'
+services:
+  neo4j:
+    image: neo4j:5.18.1
+    container_name: neo4j_logistics
+    ports:
+      - "7474:7474" # Puerto para el Browser (Interfaz gráfica)
+      - "7687:7687" # Puerto Bolt (Para conectar con Python/Streamlit)
+    environment:
+      - NEO4J_AUTH=neo4j/admin123 # Credenciales de acceso
+      # Aquí indicamos que descargue e instale GDS y APOC automáticamente
+      - NEO4J_PLUGINS=["graph-data-science", "apoc"] 
+      - NEO4J_dbms_security_procedures_unrestricted=gds.*,apoc.*
+    volumes:
+      - ./data:/data
+      - ./plugins:/plugins

@@ -1,0 +1,15 @@
+# Entorno virtual de Python (¡Nunca se sube!)
+venv/
+
+# Volúmenes de Docker de Neo4j (Pesan muchísimo y son locales)
+data/
+plugins/
+
+# Archivos cacheados de Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Archivos del sistema operativo (por si acaso)
+.DS_Store
+Thumbs.db
