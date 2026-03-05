@@ -3,9 +3,9 @@
 **Universidad:** Universidad Nacional Experimental de Guayana (UNEG)
 **Coordinación:** Ingeniería Informática
 **Asignatura:** Sistemas de Bases de Datos II
-**Semestre:** 2025-11
+**Semestre:** 2025-2
 **Profesora:** Clinia Cordero
-**Autor:** Rafael
+**Autores:** Rafael Rodriguez, Juan Longart, Fernando Centeno
 
 ---
 
@@ -23,9 +23,6 @@ Se implementó el esquema de grafos evitando el modelo relacional tradicional:
 * **Propiedades:** `distancia` (Float), `tiempo_estimado` (Int),
     `estado_trafico` (Float de 0.0 a 1.0), y `capacidad_max_ton` (para las
     restricciones de carga).
-
-### Grafo Completo de la Red Logística
-![Grafo Completo](capturas/grafo_completo.png)
 
 ---
 
@@ -59,6 +56,7 @@ El siguiente documento contiene 5 consultas complejas usando `WITH`, `UNWIND`
 
    Implementación de la función que calcula el costo total de la ruta basada en: Costo = (distancia * factor_trafico).
    ```cypher
+
    MATCH ()-[r:CONECTA_A]->()
    SET r.costo_ruta = r.distancia * r.estado_trafico
    RETURN r.distancia, r.estado_trafico, r.costo_ruta
@@ -69,6 +67,7 @@ El siguiente documento contiene 5 consultas complejas usando `WITH`, `UNWIND`
    Uso de proyecciones de grafo en memoria con GDS para ejecutar algoritmos en tiempo real.
 
    ```cypher
+
    CALL gds.graph.project(
      'logisticsGraph',
      'Ubicacion',
@@ -82,6 +81,7 @@ El siguiente documento contiene 5 consultas complejas usando `WITH`, `UNWIND`
    Compara los resultados de Dijkstra frente a A* considerando una heurística de tiempo/tráfico.
 
    ```cypher
+
    MATCH (origen:Ubicacion {id: 'A1'}), (destino:Ubicacion {id: 'P3'})
    CALL gds.shortestPath.dijkstra.stream('logisticsGraph', {
        sourceNode: origen,
@@ -98,6 +98,7 @@ El siguiente documento contiene 5 consultas complejas usando `WITH`, `UNWIND`
    Si un camión supera X toneladas, ciertas rutas (`CONECTA_A`) quedan deshabilitadas para la consulta.
 
    ```cypher
+   
    WITH 25 AS peso_camion, 'A1' AS almacen, 'P2' AS cliente
    MATCH (origen:Ubicacion {id: almacen}), (destino:Ubicacion {id: cliente})
    MATCH ruta = (origen)-[:CONECTA_A*]->(destino)
